@@ -1,3 +1,10 @@
+- title: "Instantiating Microcrypt: Obstacles and opportunities via tailored state certification"
+  authors_html: "J. Carrasco, J. Eisert, <strong>S. Ghosh</strong>, D. Hangleiter, N. K. H. Li, and R. Sweke"
+  venue_html: "arXiv, 2026"
+  links:
+    - label: paper
+      url: "https://arxiv.org/abs/2609.15842"
+
 - title: "Sampling hard circuits with verifiably high fidelity"
   authors_html: "S. Martiel, J.-U. Chung, A. Seif, <strong>S. Ghosh</strong>, I. Hincks, A. Deshpande, B. Fefferman, J. M. Gambetta, and A. Javadi-Abhari"
   venue_html: "arXiv, 2026"
