@@ -43,6 +43,8 @@
 
 - title: "Learning and cryptography with random circuits"
   appearances:
+    - venue: "African Institute for Mathematical Sciences, Cape Town"
+      date: "November 2026"
     - venue: "CS Theory Seminar, University of Washington"
       date: "August 2025"
     - venue: "Quantum Research Seminar, JPMorgan"
