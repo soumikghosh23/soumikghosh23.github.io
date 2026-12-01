@@ -1,6 +1,8 @@
 - title: "Instantiating Microcrypt: Obstacles and opportunities via tailored state certification"
   authors_html: "J. Carrasco, J. Eisert, <strong>S. Ghosh</strong>, D. Hangleiter, N. K. H. Li, and R. Sweke"
   venue_html: "arXiv, 2026"
+  impact_lines:
+    - "Accepted at ITCS 2027."
   links:
     - label: paper
       url: "https://arxiv.org/abs/2609.15842"
@@ -31,7 +33,7 @@
 
 - title: "Digital signatures with classical shadows on near-term quantum computers"
   authors_html: "P. Niroula, M. Liu, S. Omanakuttan, D. Amaro, S. Chakrabarti, <strong>S. Ghosh</strong>, Z. He, Y. Jin, et al."
-  venue_html: "arXiv, 2026"
+  venue_html: "Nature Communications, 2026"
   links:
     - label: paper
       url: "https://arxiv.org/abs/2602.04859"
