@@ -1,38 +1,45 @@
-<section aria-labelledby="selected-publications">
-  <h2 id="selected-publications">Selected Publications</h2>
-  <p>Author order is typically alphabetical in theoretical computer science.</p>
+{% assign highlighted_journals = 'Nature|Nature Physics|Nature Communications|Physical Review Letters|PRL|PRX Quantum' | split: '|' %}
+{% assign publication_highlight_style = 'background-color: #ffffa6; color: #262222;' %}
+{% assign publication_section_ids = 'selected-publications|all-papers' | split: '|' %}
+{% for section_id in publication_section_ids %}
+  {% if section_id == 'selected-publications' %}
+    {% assign publications = site.data.selected_publications %}
+  {% else %}
+    {% assign publications = site.data.publications %}
+  {% endif %}
+  <section aria-labelledby="{{ section_id }}">
+    {% if section_id == 'selected-publications' %}
+      <h2 id="{{ section_id }}">Selected Publications</h2>
+      <p>Author order is typically alphabetical in theoretical computer science.</p>
+    {% else %}
+      <h2 id="{{ section_id }}">All Papers</h2>
+      <p>Newest first.</p>
+    {% endif %}
 
-  <ol class="publication-list publication-list--selected">
-    {% for publication in site.data.selected_publications %}
-      <li>
-        <p class="publication-title">{{ publication.title }}</p>
-        <p>{{ publication.authors_html }}</p>
-        <p class="publication-venue">{{ publication.venue_html }}</p>
-        {% for impact in publication.impact_lines %}<p class="publication-impact">{{ impact }}</p>{% endfor %}
-        {% if publication.media_html %}<p class="publication-media">{{ publication.media_html }}</p>{% endif %}
-        <p class="publication-links">{% for link in publication.links %}<a href="{{ link.url }}">[{{ link.label }}]</a>{% unless forloop.last %}&nbsp;{% endunless %}{% endfor %}</p>
-      </li>
-    {% endfor %}
-  </ol>
-</section>
-
-<section aria-labelledby="all-papers">
-  <h2 id="all-papers">All Papers</h2>
-  <p>Newest first.</p>
-
-  <ol class="publication-list">
-    {% for publication in site.data.publications %}
-      <li>
-        <p class="publication-title">{{ publication.title }}</p>
-        <p>{{ publication.authors_html }}</p>
-        <p class="publication-venue">{{ publication.venue_html }}</p>
-        {% for impact in publication.impact_lines %}<p class="publication-impact">{{ impact }}</p>{% endfor %}
-        {% if publication.media_html %}<p class="publication-media">{{ publication.media_html }}</p>{% endif %}
-        <p class="publication-links">{% for link in publication.links %}<a href="{{ link.url }}">[{{ link.label }}]</a>{% unless forloop.last %}&nbsp;{% endunless %}{% endfor %}</p>
-      </li>
-    {% endfor %}
-  </ol>
-</section>
+    <ol class="publication-list{% if section_id == 'selected-publications' %} publication-list--selected{% endif %}">
+      {% for publication in publications %}
+        {% assign journal = publication.venue_html | split: ', ' | first %}
+        <li>
+          <p class="publication-title">{{ publication.title }}</p>
+          <p>{{ publication.authors_html }}</p>
+          <p class="publication-venue">{% if highlighted_journals contains journal %}<mark style="{{ publication_highlight_style }}">{{ publication.venue_html }}</mark>{% else %}{{ publication.venue_html }}{% endif %}</p>
+          {% for impact in publication.impact_lines %}
+            <p class="publication-impact">
+              {%- if impact contains 'QIP ' -%}
+                {%- assign qip_note = impact | split: ' and ITCS ' | first -%}
+                <mark style="{{ publication_highlight_style }}">{{ qip_note }}</mark>{{ impact | remove_first: qip_note }}
+              {%- else -%}
+                {{ impact }}
+              {%- endif -%}
+            </p>
+          {% endfor %}
+          {% if publication.media_html %}<p class="publication-media">{{ publication.media_html }}</p>{% endif %}
+          <p class="publication-links">{% for link in publication.links %}<a href="{{ link.url }}">[{{ link.label }}]</a>{% unless forloop.last %}&nbsp;{% endunless %}{% endfor %}</p>
+        </li>
+      {% endfor %}
+    </ol>
+  </section>
+{% endfor %}
 
 <section aria-labelledby="talks">
   <h2 id="talks">Selected Talks</h2>
