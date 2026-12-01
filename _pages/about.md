@@ -26,6 +26,7 @@ redirect_from:
     <h2>Background</h2>
     <p>I received my Ph.D. in Computer Science from the University of Chicago, where I was advised by <a href="https://www.billfefferman.com/">Bill Fefferman</a>.</p>
     <p class="profile-highlight">My work was supported by an <a href="https://cs.uchicago.edu/news/bridging-physics-and-cs-a-conversation-with-our-latest-ibm-phd-fellow-soumik-ghosh/">IBM Ph.D. Fellowship</a>.</p>
+    <p class="profile-highlight">I am also one of the two principal investigators on a project supported by a recent <a href="https://cs.uchicago.edu/news/a-google-award-to-help-quantum-computers-prove-their-work/">Google Academic Research Award</a>.</p>
     <p>Previously, I earned an M.Math. in Computer Science from the University of Waterloo, advised by <a href="https://jhwatrous.github.io/">John Watrous</a>, and a B.E. in Electronics Engineering from <a href="https://jadavpuruniversity.in/">Jadavpur University</a>.</p>
   </div>
 
